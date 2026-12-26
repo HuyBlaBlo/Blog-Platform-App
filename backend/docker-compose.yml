@@ -7,9 +7,9 @@
     restart: unless-stopped
     environment:
       MYSQL_ROOT_PASSWORD: "16052006" 
-      MYSQL_DATABASE: "blog"
-   adminer:
+      MYSQL_DATABASE: "blog-platform"
+  adminer: 
      image: adminer:latest
      restart: always
      ports:
-         - 8888:8080
+      - 8888:8080
