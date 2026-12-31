@@ -38,7 +38,7 @@ public class Category {
   private String name;
 
   @OneToMany(mappedBy = "category")
-  private List<Post> Post = new ArrayList<>();
+  private List<Post> posts = new ArrayList<>();
 
   @Override
   public int hashCode() {
