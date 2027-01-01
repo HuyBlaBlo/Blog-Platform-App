@@ -37,6 +37,7 @@ public class Category {
   @Column(name = "name", nullable = false, unique = true)
   private String name;
 
+  @Builder.Default
   @OneToMany(mappedBy = "category")
   private List<Post> posts = new ArrayList<>();
 
