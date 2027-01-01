@@ -9,6 +9,7 @@ import org.mapstruct.ReportingPolicy;
 
 import com.huybla.blog.domain.PostStatus;
 import com.huybla.blog.domain.dto.CategoryDto;
+import com.huybla.blog.domain.dto.CreateCategoryRequest;
 import com.huybla.blog.domain.entities.Category;
 import com.huybla.blog.domain.entities.Post;
 
@@ -20,6 +21,8 @@ public interface CategoryMapper {
 
   @Mapping(target = "postCount", source = "posts", qualifiedByName = "calculatePostCount")
   CategoryDto toDto(Category category);
+
+  Category toEntity(CreateCategoryRequest createCategoryRequest);
 
   @Named("calculatePostCount")
   default long calculatePostCount(List<Post> posts) {

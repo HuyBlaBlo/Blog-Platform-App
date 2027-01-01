@@ -10,4 +10,6 @@ import com.huybla.blog.domain.entities.Category;
 public interface CategoryService {
 
   List<Category> listCategory();
+
+  Category createCategory(Category category);
 }

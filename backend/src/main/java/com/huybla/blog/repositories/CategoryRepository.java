@@ -16,4 +16,6 @@ import com.huybla.blog.domain.entities.Category;
 public interface CategoryRepository extends JpaRepository<Category, UUID> {
   @Query("select c from Category c left join fetch c.posts")
   List<Category> findAllWithPotsCount();
+
+  boolean existsByNameIgnoreCase(String name);
 }

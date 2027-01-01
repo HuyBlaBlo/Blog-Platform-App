@@ -3,6 +3,7 @@ package com.huybla.blog.services.impl;
 import java.util.List;
 
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import com.huybla.blog.domain.entities.Category;
 import com.huybla.blog.repositories.CategoryRepository;
@@ -27,6 +28,16 @@ public class CategoryServiceImpl implements CategoryService {
     // If i want to count post number of a category I must use another query to
     // count it
     return categoryRepository.findAllWithPotsCount();
+  }
+
+  @Override
+  @Transactional
+  public Category createCategory(Category category) {
+    if (categoryRepository.existsByNameIgnoreCase(category.getName())) {
+      throw new IllegalArgumentException("Category already exists with this name " + category.getName());
+    }
+
+    return categoryRepository.save(category);
   }
 
 }
